@@ -1,0 +1,11 @@
+Verificação somente leitura PostgreSQL
+Data: 2026-11-28
+Revisão do código: 4359445a9dc35cb75b532f6d3f644e078a671970
+Ambiente configurado: development
+Backend configurado: PostgreSQL
+AUTO_CREATE_DB: true
+Comandos/consultas: SELECT 1; leitura de information_schema.tables no schema atual
+Resultado: SELECT 1 retornou 1; tabelas usuarios e ocorrencias encontradas
+Credenciais/URL de conexão: omitidas
+Efeito: nenhuma gravação, alteração ou migração executada
+Limite: verificação comprova conectividade e existência inicial das tabelas, não os fluxos de criação/atualização nem persistência após reinício

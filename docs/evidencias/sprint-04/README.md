@@ -45,15 +45,24 @@ LIMIT 5;
 ```
 
 
-## Evidência automatizada já coletada
+## Registros automatizados coletados em 28/11/2026
 
-A execução técnica da Sprint 4 adicionou testes automatizados cobrindo healthcheck, login, autorização, cadastro de usuário e criação de ocorrência.
+- `pytest_2026-11-28.txt`: suíte completa na revisão `4359445a9dc35cb75b532f6d3f644e078a671970`; 30 testes aprovados em 73,17 s, exit code 0. Ambiente: Flask test client e SQLite em memória. Isso não substitui validação integrada PostgreSQL/navegador.
+- `desempenho_local_2026-11-28.json`: diagnóstico local com 30 repetições por operação, 5 aquecimentos e 1.000 registros sintéticos. P95: 10,779 ms em `GET /dashboard` e 2,753 ms em `POST /nova-ocorrencia`. O escopo é processo local, sem navegador, rede ou PostgreSQL.
+- `postgres_leitura_2026-11-28.txt`: verificação read-only; `SELECT 1` respondeu e as tabelas `usuarios` e `ocorrencias` foram encontradas. Nenhuma gravação ou migração foi feita; confirmar que a base é isolada antes dos testes integrados.
+- `postgresql_fluxo_2026-11-29.md`: ficha para o fluxo que o executor relata ter feito em `conecta_teste` (síndico, morador, duas ocorrências, uma resolvida). Ainda faltam a captura no repositório, as consultas SQL e a verificação depois do reinício.
+- `01_usuarios_postgresql_2026-11-29.png` e `04_ocorrencias_postgresql_2026-11-29.png`: consultas no banco mostrando dois perfis e duas ocorrências; ambas as ocorrências têm `usuario_id=1`, o síndico. A imagem com `SELECT *` e hashes de senha foi excluída.
+- `02_dashboard_ocorrencias_2026-11-29.png` e `03_ocorrencias_dashboard_2026-11-29.png`: dashboard mostra duas ocorrências, uma pendente e uma resolvida.
+- `pip_audit_2026-11-28.txt`: auditoria inconclusiva porque o ambiente não conseguiu resolver/acessar `pypi.org`; não interpretar como aprovação ou ausência de vulnerabilidades.
+- `scripts/medir_desempenho_sprint4.py` (na raiz do repositório): script reproduzível para o diagnóstico local.
 
-Resultado obtido:
+## Relatório técnico para o grupo
 
-```text
-10 passed, 1 warning
-```
+`docs/relatorio_sprint4_entregas.md` registra apenas as novas entregas da Sprint 4. As correções documentais da Sprint 3 estão separadas em `docs/plano_correcao_sprint3.md`. Ambos são materiais de apoio em Markdown e não substituem o template institucional.
 
-A advertência está relacionada ao uso atual de `datetime.utcnow()` e deve ser tratada em evolução futura de timezone.
+## Evidências ainda necessárias
+
+Continuam pendentes a consulta SQL com `JOIN`, a recuperação dos mesmos dados após reiniciar a aplicação, testes de usabilidade com participantes e validação HTTPS. Registrar data, versão, responsável, ambiente, entrada, resultado esperado/observado e referência do critério em cada evidência. Não marcar validação integrada como concluída até obter esses registros.
+
+
 
