@@ -1,0 +1,41 @@
+{
+  "measured_at": "2026-11-28T15:57:11-03:00",
+  "revision": "4359445a9dc35cb75b532f6d3f644e078a671970",
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "database": "SQLite in-memory",
+  "request_path": "Flask test_client; no browser or network",
+  "synthetic_records_before_measurement": 1000,
+  "criterion_source": "project performance requirement: P95 <= 2000 ms",
+  "scope_note": "Diagnostic local result only. It does not verify PostgreSQL, browser/network latency, deployment configuration, or production performance.",
+  "scenarios": [
+    {
+      "scenario": "GET /dashboard",
+      "repetitions": 30,
+      "warmups": 5,
+      "status_codes": [
+        200
+      ],
+      "min_ms": 6.374,
+      "median_ms": 7.957,
+      "p95_ms": 10.779,
+      "max_ms": 12.145,
+      "target_p95_ms": 2000,
+      "local_p95_within_target": true
+    },
+    {
+      "scenario": "POST /nova-ocorrencia",
+      "repetitions": 30,
+      "warmups": 5,
+      "status_codes": [
+        302
+      ],
+      "min_ms": 1.793,
+      "median_ms": 2.137,
+      "p95_ms": 2.753,
+      "max_ms": 3.377,
+      "target_p95_ms": 2000,
+      "local_p95_within_target": true
+    }
+  ]
+}
